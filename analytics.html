@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>لُبّ — لوحة التحليل</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-gray-50 font-cairo text-gray-800">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-4">
+        <button id="menuToggle" class="p-2 rounded-md hover:bg-gray-100" title="قائمة">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="text-yellow-400 text-2xl font-extrabold">لُـبّ</div>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button class="p-2 rounded-md hover:bg-gray-100" title="تبديل الوضع">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex">
+    <!-- Side nav -->
+    <aside id="sideNav" class="block w-64 bg-white border-r h-screen sticky top-14">
+      <div class="p-6">
+        <ul class="space-y-2 text-gray-700">
+          <li>
+            <a href="index.html" class="block p-3 rounded-md hover:bg-gray-50" data-link>
+              الخريطة التشغيلية
+            </a>
+          </li>
+          <li>
+            <a href="analytics.html" class="block p-3 rounded-md hover:bg-gray-50" data-link>
+              لوحة التحليل
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="flex-1 p-6">
+      <div class="max-w-7xl mx-auto">
+        <h1 class="text-3xl font-extrabold text-right mb-4">لوحة معلومات تحليل الأداء</h1>
+
+        <!-- stats cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white rounded-xl p-6 border shadow-sm">
+            <div class="text-sm text-gray-500">إجمالي الموارد</div>
+            <div class="text-2xl font-bold text-yellow-400">3,000</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 border shadow-sm">
+            <div class="text-sm text-gray-500">الموارد الموزعة</div>
+            <div class="text-2xl font-bold text-green-500">1,245</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 border shadow-sm">
+            <div class="text-sm text-gray-500">إجمالي الحجاج</div>
+            <div class="text-2xl font-bold text-yellow-400">26,200</div>
+          </div>
+          <div class="bg-white rounded-xl p-6 border shadow-sm">
+            <div class="text-sm text-gray-500">تنبيهات</div>
+            <div class="text-2xl font-bold text-yellow-400">12</div>
+          </div>
+        </div>
+
+        <!-- charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <div class="bg-white rounded-xl p-6 border shadow-sm">
+            <h2 class="text-xl font-semibold mb-4 text-right">أنماط الاستهلاك</h2>
+            <canvas id="lineChart" class="w-full h-64"></canvas>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 border shadow-sm">
+            <h2 class="text-xl font-semibold mb-4 text-right">الكثافة البشرية حسب الموقع</h2>
+            <canvas id="barChart" class="w-full h-64"></canvas>
+          </div>
+        </div>
+
+        <!-- inventory table -->
+        <div class="bg-white rounded-xl p-6 border shadow-sm">
+          <h2 class="text-xl font-semibold mb-4 text-right">جدول المخزون</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right table-fixed border-collapse">
+              <thead>
+                <tr class="text-sm text-gray-500 border-b">
+                  <th class="p-3 w-1/5">نوع المورد</th>
+                  <th class="p-3 w-1/5">الموقع</th>
+                  <th class="p-3 w-1/5">الكمية</th>
+                  <th class="p-3 w-1/5">الحد الأدنى</th>
+                  <th class="p-3 w-1/5">الحالة</th>
+                </tr>
+              </thead>
+              <tbody class="text-sm">
+                <tr class="border-t bg-red-50">
+                  <td class="p-3">المياه</td>
+                  <td class="p-3">منى</td>
+                  <td class="p-3">33</td>
+                  <td class="p-3">122</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs">حرج</span></td>
+                </tr>
+                <tr class="border-t bg-yellow-50">
+                  <td class="p-3">الإعاشة</td>
+                  <td class="p-3">منى</td>
+                  <td class="p-3">80</td>
+                  <td class="p-3">116</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs">نقص
+                      وشيك</span></td>
+                </tr>
+                <tr class="border-t bg-yellow-50">
+                  <td class="p-3">الطبي</td>
+                  <td class="p-3">منى</td>
+                  <td class="p-3">84</td>
+                  <td class="p-3">92</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs">نقص
+                      وشيك</span></td>
+                </tr>
+                <tr class="border-t bg-yellow-50">
+                  <td class="p-3">الإيواء</td>
+                  <td class="p-3">منى</td>
+                  <td class="p-3">118</td>
+                  <td class="p-3">146</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs">نقص
+                      وشيك</span></td>
+                </tr>
+                <tr class="border-t">
+                  <td class="p-3">النقل</td>
+                  <td class="p-3">منى</td>
+                  <td class="p-3">160</td>
+                  <td class="p-3">136</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
+                  </td>
+                </tr>
+                <tr class="border-t">
+                  <td class="p-3">المياه</td>
+                  <td class="p-3">عرفات</td>
+                  <td class="p-3">74</td>
+                  <td class="p-3">74</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
+                  </td>
+                </tr>
+                <tr class="border-t">
+                  <td class="p-3">الإعاشة</td>
+                  <td class="p-3">عرفات</td>
+                  <td class="p-3">191</td>
+                  <td class="p-3">85</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
+                  </td>
+                </tr>
+                <tr class="border-t">
+                  <td class="p-3">الطبي</td>
+                  <td class="p-3">عرفات</td>
+                  <td class="p-3">157</td>
+                  <td class="p-3">74</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
+                  </td>
+                </tr>
+                <tr class="border-t">
+                  <td class="p-3">الإيواء</td>
+                  <td class="p-3">عرفات</td>
+                  <td class="p-3">212</td>
+                  <td class="p-3">58</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
+                  </td>
+                </tr>
+                <tr class="border-t">
+                  <td class="p-3">النقل</td>
+                  <td class="p-3">عرفات</td>
+                  <td class="p-3">191</td>
+                  <td class="p-3">132</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
+                  </td>
+                </tr>
+                <tr class="border-t">
+                  <td class="p-3">المياه</td>
+                  <td class="p-3">مزدلفة</td>
+                  <td class="p-3">63</td>
+                  <td class="p-3">61</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
+                  </td>
+                </tr>
+                <tr class="border-t">
+                  <td class="p-3">الإعاشة</td>
+                  <td class="p-3">مزدلفة</td>
+                  <td class="p-3">149</td>
+                  <td class="p-3">108</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
+                  </td>
+                </tr>
+                <tr class="border-t bg-yellow-50">
+                  <td class="p-3">الطبي</td>
+                  <td class="p-3">مزدلفة</td>
+                  <td class="p-3">117</td>
+                  <td class="p-3">129</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs">نقص
+                      وشيك</span></td>
+                </tr>
+                <tr class="border-t bg-yellow-50">
+                  <td class="p-3">الإيواء</td>
+                  <td class="p-3">مزدلفة</td>
+                  <td class="p-3">66</td>
+                  <td class="p-3">109</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs">نقص
+                      وشيك</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // small side nav toggle
+    const menuToggle2 = document.getElementById('menuToggle');
+    const sideNav2 = document.getElementById('sideNav');
+
+    menuToggle2.addEventListener('click', () => {
+      sideNav2.classList.toggle('hidden');
+    });
+
+
+    // Chart.js sample data
+    const lineCtx = document.getElementById('lineChart').getContext('2d');
+    const lineChart = new Chart(lineCtx, {
+      type: 'line',
+      data: {
+        labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
+        datasets: [
+          { label: 'المياه', data: [120, 90, 170, 200, 185, 140], fill: false, tension: 0.4, borderWidth: 2 },
+          { label: 'الإعاشة', data: [70, 55, 120, 150, 130, 110], fill: false, tension: 0.4, borderWidth: 2 },
+          { label: 'الطب', data: [30, 25, 45, 60, 50, 40], fill: false, tension: 0.4, borderWidth: 2 }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    const barChart = new Chart(barCtx, {
+      type: 'bar',
+      data: {
+        labels: ['منى', 'عرفات', 'مزدلفة', 'جمرة', 'المشاعر المقدسة'],
+        datasets: [
+          { label: 'الحالي', data: [4200, 8000, 3400, 3800, 6700], borderRadius: 6 }
+        ]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+    });
+
+    const sideLinks = document.querySelectorAll('#sideNav a');
+
+    // عند الضغط على أحد الروابط
+    sideLinks.forEach(link => {
+      link.addEventListener('click', function () {
+        // إزالة التنسيق من كل الروابط
+        sideLinks.forEach(l => l.classList.remove('bg-yellow-50', 'text-yellow-600', 'font-semibold'));
+
+        // إضافة التنسيق للرابط الحالي
+        this.classList.add('bg-yellow-50', 'text-yellow-600', 'font-semibold');
+      });
+    });
+
+    // عند تحميل الصفحة، تمييز الرابط المطابق للمسار الحالي
+    const currentPage = window.location.pathname.split('/').pop();
+    sideLinks.forEach(link => {
+      if (link.getAttribute('href') === currentPage) {
+        link.classList.add('bg-yellow-50', 'text-yellow-600', 'font-semibold');
+      }
+    });
+  </script>
+</body>
+
+</html>

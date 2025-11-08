@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>لُبّ — الخريطة التشغيلية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+  </script>
+
+</head>
+
+<body class="bg-gray-50 font-cairo text-gray-800">
+  <!-- Navbar (sticky top) -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-4 py-3">
+      <div class="flex items-center gap-4">
+        <button id="menuToggle" class="p-2 rounded-md hover:bg-gray-100" title="قائمة">
+          <!-- simple menu icon (heroicon) -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <a href="index.html" class="flex items-center gap-2">
+          <div class="text-yellow-400 text-2xl font-extrabold">لُـبّ</div>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button class="p-2 rounded-md hover:bg-gray-100" title="تبديل الوضع">
+          <!-- bell icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="flex">
+    <!-- Side nav -->
+    <aside id="sideNav" class="block w-64 bg-white border-r h-screen sticky top-14">
+      <div class="p-6">
+        <ul class="space-y-2 text-gray-700">
+          <li>
+            <a href="index.html" class="block p-3 rounded-md hover:bg-gray-50" data-link>
+              الخريطة التشغيلية
+            </a>
+          </li>
+          <li>
+            <a href="analytics.html" class="block p-3 rounded-md hover:bg-gray-50" data-link>
+              لوحة التحليل
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="flex-1 p-6">
+      <div class="max-w-7xl mx-auto">
+        <h1 class="text-3xl font-extrabold text-right mb-4">الخريطة التشغيلية الذكية</h1>
+
+        <!-- filters -->
+        <div class="flex flex-wrap items-center gap-3 mb-6">
+          <div class="flex items-center gap-2">
+            <button class="px-4 py-2 bg-yellow-400 text-white rounded-full shadow-sm">جميع الموارد</button>
+            <button class="px-4 py-2 bg-white border rounded-full">المياه</button>
+            <button class="px-4 py-2 bg-white border rounded-full">الإعاشة</button>
+            <button class="px-4 py-2 bg-white border rounded-full">مستلزمات طبية</button>
+          </div>
+        </div>
+
+        <!-- map placeholder -->
+        <div class="bg-white rounded-xl shadow-sm border p-6 mb-6">
+          <div class="text-right mb-4">
+            <div class="text-lg font-semibold">خريطة مكة المكرمة </div>
+          </div>
+
+          <!-- خريطة مكة -->
+          <div id="meccaMap" class="rounded-xl h-96 w-full border"></div>
+        </div>
+
+        <!-- suggestion card -->
+        <div class="bg-white rounded-xl p-6 shadow-sm border mb-6">
+          <p class="text-gray-700 mb-2">تحليل البيانات يشير إلى وجود فائض في المياه بموقع مزدلفة بينما يعاني موقع عرفات
+            من نقص حاد.</p>
+          <div class="flex items-center justify-between">
+            <div>
+              <span
+                class="inline-block bg-yellow-100 text-yellow-800 text-sm px-3 py-1 rounded-full mb-2">المقترح</span>
+              <div class="text-yellow-500 font-bold text-xl">نقل 150 وحدة من مزدلفة إلى عرفات</div>
+              <div class="text-sm text-gray-500">مستوى الثقة: 92%</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    // menu toggle for small screens
+    const menuToggle = document.getElementById('menuToggle');
+    const sideNav = document.getElementById('sideNav');
+
+    menuToggle.addEventListener('click', () => {
+      sideNav.classList.toggle('hidden');
+    });
+
+
+    // إنشاء الخريطة وتحديد مركزها على مكة
+    const map = L.map('meccaMap').setView([21.3891, 39.8579], 13);
+
+    // إضافة طبقة خريطة من OpenStreetMap
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // إضافة ماركر لموقع الكعبة (تقريبًا)
+    L.marker([21.4225, 39.8262])
+      .addTo(map)
+      .bindPopup('موقع الكعبة المشرفة 🕋')
+      .openPopup();
+
+    const sideLinks = document.querySelectorAll('#sideNav a');
+
+    // عند الضغط على أحد الروابط
+    sideLinks.forEach(link => {
+      link.addEventListener('click', function () {
+        // إزالة التنسيق من كل الروابط
+        sideLinks.forEach(l => l.classList.remove('bg-yellow-50', 'text-yellow-600', 'font-semibold'));
+
+        // إضافة التنسيق للرابط الحالي
+        this.classList.add('bg-yellow-50', 'text-yellow-600', 'font-semibold');
+      });
+    });
+
+    // عند تحميل الصفحة، تمييز الرابط المطابق للمسار الحالي
+    const currentPage = window.location.pathname.split('/').pop();
+    sideLinks.forEach(link => {
+      if (link.getAttribute('href') === currentPage) {
+        link.classList.add('bg-yellow-50', 'text-yellow-600', 'font-semibold');
+      }
+    });
+  </script>
+</body>
+
+</html>
