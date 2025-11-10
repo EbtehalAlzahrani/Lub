@@ -60,27 +60,7 @@
 
     <main class="flex-1 p-6">
       <div class="max-w-7xl mx-auto">
-        <h1 class="text-3xl font-extrabold text-right mb-4">لوحة معلومات تحليل الأداء</h1>
-
-        <!-- stats cards -->
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
-          <div class="bg-white rounded-xl p-6 border shadow-sm">
-            <div class="text-sm text-gray-500">إجمالي الموارد</div>
-            <div class="text-2xl font-bold text-yellow-400">3,000</div>
-          </div>
-          <div class="bg-white rounded-xl p-6 border shadow-sm">
-            <div class="text-sm text-gray-500">الموارد الموزعة</div>
-            <div class="text-2xl font-bold text-green-500">1,245</div>
-          </div>
-          <div class="bg-white rounded-xl p-6 border shadow-sm">
-            <div class="text-sm text-gray-500">إجمالي الحجاج</div>
-            <div class="text-2xl font-bold text-yellow-400">26,200</div>
-          </div>
-          <div class="bg-white rounded-xl p-6 border shadow-sm">
-            <div class="text-sm text-gray-500">تنبيهات</div>
-            <div class="text-2xl font-bold text-yellow-400">12</div>
-          </div>
-        </div>
+        <h1 class="text-3xl font-extrabold text-right mb-4">لوحة تحليل الأداء</h1>
 
         <!-- charts -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
@@ -102,129 +82,97 @@
             <table class="w-full text-right table-fixed border-collapse">
               <thead>
                 <tr class="text-sm text-gray-500 border-b">
-                  <th class="p-3 w-1/5">نوع المورد</th>
-                  <th class="p-3 w-1/5">الموقع</th>
+                  <th class="p-3 w-1/5">الحملة</th>
+                  <th class="p-3 w-1/5">نسبة الاستهلاك</th>
                   <th class="p-3 w-1/5">الكمية</th>
-                  <th class="p-3 w-1/5">الحد الأدنى</th>
                   <th class="p-3 w-1/5">الحالة</th>
                 </tr>
               </thead>
               <tbody class="text-sm">
+
                 <tr class="border-t bg-red-50">
-                  <td class="p-3">المياه</td>
-                  <td class="p-3">منى</td>
-                  <td class="p-3">33</td>
-                  <td class="p-3">122</td>
+                  <td class="p-3">15</td>
+                  <td class="p-3">25%</td>
+                  <td class="p-3">58</td>
                   <td class="p-3"><span class="px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs">حرج</span></td>
                 </tr>
+
                 <tr class="border-t bg-yellow-50">
-                  <td class="p-3">الإعاشة</td>
-                  <td class="p-3">منى</td>
-                  <td class="p-3">80</td>
-                  <td class="p-3">116</td>
+                  <td class="p-3">18</td>
+                  <td class="p-3">67%</td>
+                  <td class="p-3">96</td>
                   <td class="p-3"><span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs">نقص
                       وشيك</span></td>
                 </tr>
+
                 <tr class="border-t bg-yellow-50">
-                  <td class="p-3">الطبي</td>
-                  <td class="p-3">منى</td>
-                  <td class="p-3">84</td>
-                  <td class="p-3">92</td>
+                  <td class="p-3">21</td>
+                  <td class="p-3">73%</td>
+                  <td class="p-3">104</td>
                   <td class="p-3"><span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs">نقص
                       وشيك</span></td>
                 </tr>
+
+                <tr class="border-t">
+                  <td class="p-3">23</td>
+                  <td class="p-3">90%</td>
+                  <td class="p-3">130</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
+                  </td>
+                </tr>
+
+                <tr class="border-t">
+                  <td class="p-3">24</td>
+                  <td class="p-3">88%</td>
+                  <td class="p-3">142</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
+                  </td>
+                </tr>
+
+                <tr class="border-t">
+                  <td class="p-3">26</td>
+                  <td class="p-3">97%</td>
+                  <td class="p-3">151</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
+                  </td>
+                </tr>
+
                 <tr class="border-t bg-yellow-50">
-                  <td class="p-3">الإيواء</td>
-                  <td class="p-3">منى</td>
+                  <td class="p-3">28</td>
+                  <td class="p-3">79%</td>
                   <td class="p-3">118</td>
-                  <td class="p-3">146</td>
                   <td class="p-3"><span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs">نقص
                       وشيك</span></td>
                 </tr>
+
                 <tr class="border-t">
-                  <td class="p-3">النقل</td>
-                  <td class="p-3">منى</td>
-                  <td class="p-3">160</td>
-                  <td class="p-3">136</td>
+                  <td class="p-3">31</td>
+                  <td class="p-3">94%</td>
+                  <td class="p-3">163</td>
                   <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
                   </td>
                 </tr>
+
+                <tr class="border-t bg-red-50">
+                  <td class="p-3">33</td>
+                  <td class="p-3">28%</td>
+                  <td class="p-3">60</td>
+                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs">حرج</span></td>
+                </tr>
+
                 <tr class="border-t">
-                  <td class="p-3">المياه</td>
-                  <td class="p-3">عرفات</td>
-                  <td class="p-3">74</td>
-                  <td class="p-3">74</td>
+                  <td class="p-3">35</td>
+                  <td class="p-3">92%</td>
+                  <td class="p-3">172</td>
                   <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
                   </td>
                 </tr>
-                <tr class="border-t">
-                  <td class="p-3">الإعاشة</td>
-                  <td class="p-3">عرفات</td>
-                  <td class="p-3">191</td>
-                  <td class="p-3">85</td>
-                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
-                  </td>
-                </tr>
-                <tr class="border-t">
-                  <td class="p-3">الطبي</td>
-                  <td class="p-3">عرفات</td>
-                  <td class="p-3">157</td>
-                  <td class="p-3">74</td>
-                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
-                  </td>
-                </tr>
-                <tr class="border-t">
-                  <td class="p-3">الإيواء</td>
-                  <td class="p-3">عرفات</td>
-                  <td class="p-3">212</td>
-                  <td class="p-3">58</td>
-                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
-                  </td>
-                </tr>
-                <tr class="border-t">
-                  <td class="p-3">النقل</td>
-                  <td class="p-3">عرفات</td>
-                  <td class="p-3">191</td>
-                  <td class="p-3">132</td>
-                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
-                  </td>
-                </tr>
-                <tr class="border-t">
-                  <td class="p-3">المياه</td>
-                  <td class="p-3">مزدلفة</td>
-                  <td class="p-3">63</td>
-                  <td class="p-3">61</td>
-                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
-                  </td>
-                </tr>
-                <tr class="border-t">
-                  <td class="p-3">الإعاشة</td>
-                  <td class="p-3">مزدلفة</td>
-                  <td class="p-3">149</td>
-                  <td class="p-3">108</td>
-                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-green-100 text-green-700 text-xs">طبيعي</span>
-                  </td>
-                </tr>
-                <tr class="border-t bg-yellow-50">
-                  <td class="p-3">الطبي</td>
-                  <td class="p-3">مزدلفة</td>
-                  <td class="p-3">117</td>
-                  <td class="p-3">129</td>
-                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs">نقص
-                      وشيك</span></td>
-                </tr>
-                <tr class="border-t bg-yellow-50">
-                  <td class="p-3">الإيواء</td>
-                  <td class="p-3">مزدلفة</td>
-                  <td class="p-3">66</td>
-                  <td class="p-3">109</td>
-                  <td class="p-3"><span class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-700 text-xs">نقص
-                      وشيك</span></td>
-                </tr>
+
               </tbody>
             </table>
           </div>
         </div>
+
 
 
       </div>
@@ -248,9 +196,9 @@
       data: {
         labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
         datasets: [
-          { label: 'المياه', data: [120, 90, 170, 200, 185, 140], fill: false, tension: 0.4, borderWidth: 2 },
-          { label: 'الإعاشة', data: [70, 55, 120, 150, 130, 110], fill: false, tension: 0.4, borderWidth: 2 },
-          { label: 'الطب', data: [30, 25, 45, 60, 50, 40], fill: false, tension: 0.4, borderWidth: 2 }
+          { label: 'الفطور', data: [220, 210, 230, 250, 240, 260], borderWidth: 2, tension: 0.4, fill: false },
+          { label: 'الغداء', data: [310, 295, 320, 340, 330, 350], borderWidth: 2, tension: 0.4, fill: false },
+          { label: 'العشاء', data: [280, 260, 300, 310, 290, 320], borderWidth: 2, tension: 0.4, fill: false },
         ]
       },
       options: {

@@ -55,12 +55,12 @@
         <ul class="space-y-2 text-gray-700">
           <li>
             <a href="index.html" class="block p-3 rounded-md hover:bg-gray-50" data-link>
-              الخريطة التشغيلية
+              لوحة التحكم
             </a>
           </li>
           <li>
             <a href="analytics.html" class="block p-3 rounded-md hover:bg-gray-50" data-link>
-              لوحة التحليل
+              لوحة تحليل الأداء
             </a>
           </li>
         </ul>
@@ -69,18 +69,52 @@
 
     <!-- Main content -->
     <main class="flex-1 p-6">
-      <div class="max-w-7xl mx-auto">
-        <h1 class="text-3xl font-extrabold text-right mb-4">الخريطة التشغيلية الذكية</h1>
+      <h1 class="text-3xl font-extrabold text-right mb-4">لوحة التحكم</h1>
+      <!-- stats cards -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+        <!-- Card 1: عدد الوجبات المستلمة -->
+        <div class="bg-white rounded-xl p-6 border shadow-sm">
+          <div class="text-sm text-gray-500">عدد الوجبات المستلمة </div>
+          <div class="text-2xl font-bold text-yellow-400">12,450</div>
+        </div>
 
-        <!-- filters -->
-        <div class="flex flex-wrap items-center gap-3 mb-6">
-          <div class="flex items-center gap-2">
-            <button class="px-4 py-2 bg-yellow-400 text-white rounded-full shadow-sm">جميع الموارد</button>
-            <button class="px-4 py-2 bg-white border rounded-full">المياه</button>
-            <button class="px-4 py-2 bg-white border rounded-full">الإعاشة</button>
-            <button class="px-4 py-2 bg-white border rounded-full">مستلزمات طبية</button>
+        <!-- Card 2: نسبة الاستهلاك -->
+        <div class="bg-white rounded-xl p-6 border shadow-sm">
+          <div class="text-sm text-gray-500">نسبة الاستهلاك</div>
+          <div class="text-2xl font-bold text-green-500">82%</div>
+        </div>
+
+        <!-- Card 3: إجمالي الحجاج -->
+        <div class="bg-white rounded-xl p-6 border shadow-sm">
+          <div class="text-sm text-gray-500">إجمالي الحجاج</div>
+          <div class="text-2xl font-bold text-yellow-400">26,200</div>
+        </div>
+
+        <!-- Card 4: تنبيهات -->
+        <div class="bg-white rounded-xl p-6 border shadow-sm">
+          <div class="text-sm text-gray-500">تنبيهات</div>
+          <div class="text-2xl font-bold text-yellow-400">12</div>
+        </div>
+
+        <!-- Card 5: ملخص يومي - Takes full width on medium screens and up -->
+        <div class="bg-white rounded-xl p-6 border shadow-sm md:col-span-4">
+          <h3 class="font-bold mb-3 text-xl text-gray-800">ملخص يومي</h3>
+          <p class="text-sm text-gray-600">عرض سريع لأهم مؤشرات الإعاشة لهذا اليوم مع توصيات سريعة.</p>
+          <div class="mt-4 space-y-2">
+            <div class="flex justify-between text-sm items-center border-b pb-2">
+              <span class="font-medium text-gray-700">حملة 17</span>
+              <span class="text-yellow-600 font-semibold bg-yellow-100 px-3 py-1 rounded-full text-xs">فائض 12%</span>
+            </div>
+            <div class="flex justify-between text-sm items-center">
+              <span class="font-medium text-gray-700">حملة 22</span>
+              <span class="text-red-600 font-semibold bg-red-100 px-3 py-1 rounded-full text-xs">نقص 8%</span>
+            </div>
           </div>
         </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto">
+        <h1 class="text-3xl font-extrabold text-right mb-4">الخريطة التشغيلية </h1>
 
         <!-- map placeholder -->
         <div class="bg-white rounded-xl shadow-sm border p-6 mb-6">
@@ -93,18 +127,35 @@
         </div>
 
         <!-- suggestion card -->
-        <div class="bg-white rounded-xl p-6 shadow-sm border mb-6">
-          <p class="text-gray-700 mb-2">تحليل البيانات يشير إلى وجود فائض في المياه بموقع مزدلفة بينما يعاني موقع عرفات
-            من نقص حاد.</p>
-          <div class="flex items-center justify-between">
+        <h2 class="text-3xl font-extrabold text-right mb-4">التوصيات التنبؤية</h2>
+        <p class="text-sm text-gray-600">التوصيات اليومية المقترحة من نموذج الذكاء الاصطناعي.</p>
+        <br />
+
+        <div class="bg-white rounded-xl p-6 shadow-sm border mb-6 relative">
+          <p class="text-gray-700 mb-2">
+            تحليل البيانات يشير إلى وجود فائض في الوجبات لدى
+            <span class="font-semibold text-green-600">حملة 17</span>،
+            بينما تعاني
+            <span class="font-semibold text-red-600">حملة 22</span>
+            من نقص واضح في الاستهلاك.
+          </p>
+
+          <div class="flex items-center justify-between mb-10">
             <div>
               <span
                 class="inline-block bg-yellow-100 text-yellow-800 text-sm px-3 py-1 rounded-full mb-2">المقترح</span>
-              <div class="text-yellow-500 font-bold text-xl">نقل 150 وحدة من مزدلفة إلى عرفات</div>
-              <div class="text-sm text-gray-500">مستوى الثقة: 92%</div>
+              <div class="text-yellow-500 font-bold text-xl">نقل 50 وجبة من حملة 17 إلى حملة 22</div>
+              <div class="text-sm text-gray-500">مستوى الثقة: 91%</div>
             </div>
           </div>
+
+          <!-- أزرار القبول والرفض -->
+          <div class="absolute bottom-4 left-4 flex gap-3">
+            <button class="px-4 py-2 rounded-lg bg-red-500 text-white hover:bg-red-600 transition">رفض</button>
+            <button class="px-4 py-2 rounded-lg bg-green-500 text-white hover:bg-green-600 transition">اعتماد</button>
+          </div>
         </div>
+
 
       </div>
     </main>
@@ -120,20 +171,17 @@
       sideNav.classList.toggle('hidden');
     });
 
-
-    // إنشاء الخريطة وتحديد مركزها على مكة
-    const map = L.map('meccaMap').setView([21.3891, 39.8579], 13);
+    // إنشاء الخريطة وتحديد مركزها على الكعبة مباشرة
+    const map = L.map('meccaMap', {
+      zoomControl: true,       // يُظهر أزرار + و - للتحكم في الزوم
+      scrollWheelZoom: true,   // يتيح التكبير باستخدام عجلة الفأرة
+    }).setView([21.4225, 39.8262], 17); // ← إحداثيات الكعبة وزيادة الزوم
 
     // إضافة طبقة خريطة من OpenStreetMap
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,  // أقصى مستوى زوم
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
-
-    // إضافة ماركر لموقع الكعبة (تقريبًا)
-    L.marker([21.4225, 39.8262])
-      .addTo(map)
-      .bindPopup('موقع الكعبة المشرفة 🕋')
-      .openPopup();
 
     const sideLinks = document.querySelectorAll('#sideNav a');
 
